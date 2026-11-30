@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+</head>
+
+<body>
+    <div class="tela-centro">
+        <form class="cartao" id="form">
+            <h1>Criar conta</h1>
+            <p class="sub">Cadastre-se para ver o cardápio</p>
+
+            <label for="nome">Nome</label>
+            <input type="text" name="nome" id="nome" required />
+
+            <label for="email">E-mail</label>
+            <input type="email" name="email" id="email" required />
+
+            <label for="senha">Senha</label>
+            <input type="password" name="senha" id="senha" minlength="6" required />
+
+            <button>Cadastrar</button>
+            <p class="msg" id="msg"></p>
+            <p class="link">Já tem conta? <a href="login.html">Entrar</a></p>
+        </form>
+    </div>
+
+    <script src="cadastro.js"></script>
+</body>
+
+</html>

@@ -10,6 +10,7 @@ const PORTA = 3000;
 
 app.use(cors()); // libera o front para chamar a API
 app.use(express.json()); // permite ler o conteúdo do req.body
+app.use(express.static("public"));
 
 app.use(
   session({
