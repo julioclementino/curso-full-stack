@@ -36,5 +36,17 @@ async function carregarProdutos() {
     const preco = document.createElement("p");
     preco.className = "preco";
     preco.textContent = p.preco;
+
+    const etiqueta = document.createElement("span");
+    if (p.estoque > 0) {
+      etiqueta.className = "etiqueta";
+      etiqueta.textContent = `${p.estoque} disponíveis`;
+    } else {
+      etiqueta.className = "etiqueta esgotado";
+      etiqueta.textContent = "Esgotado";
+    }
+
+    cartao.append(icone, nome, categoria, preco, etiqueta);
+    grade.appendChild(cartao);
   });
 }
