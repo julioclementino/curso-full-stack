@@ -2,7 +2,7 @@ const icones = { Lanches: "🍔", Salgados: "🥐", Bebidas: "🥤" };
 
 async function verificarLogin() {
   const resposta = await fetch("/me");
-  if (!resposta) {
+  if (!resposta.ok) {
     window.location.href = "login.html";
     return;
   }
@@ -13,7 +13,7 @@ async function verificarLogin() {
 }
 
 async function carregarProdutos() {
-  const reposta = await fetch("/produtos");
+  const resposta = await fetch("/produtos");
   const produtos = await resposta.json();
   const grade = document.querySelector("#grade");
   grade.innerHTML = "";
