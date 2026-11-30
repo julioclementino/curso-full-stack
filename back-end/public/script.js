@@ -50,3 +50,10 @@ async function carregarProdutos() {
     grade.appendChild(cartao);
   });
 }
+
+document.querySelector("#sair").addEventListener("click", async () => {
+  await fetch("/logout", { method: "POST" });
+  window.location.href = "index.html";
+});
+
+verificarLogin();
