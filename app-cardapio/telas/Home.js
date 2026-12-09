@@ -1,7 +1,31 @@
-import { View, Text, Pressable, ScrollView } from "react-native";
+import { useState } from "react";
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  FlatList,
+  Image,
+} from "react-native";
 import { estilos } from "../estilos";
+import { produtos, real } from "../dados";
 
-export default function Home({ navigation }) {
+export default function Home({ navigation, route }) {
+  const email = route.params.email;
+
+  const [itens, setItens] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  function adicionar(produto) {
+    setItens(itens + 1);
+    setTotal(total + produto.preco);
+  }
+
+  function limpar() {
+    setItens(0);
+    setTotal(0);
+  }
+
   return (
     <View style={estilos.tela}>
       <View style={estilos.topo}>
@@ -10,50 +34,38 @@ export default function Home({ navigation }) {
           <Text style={estilos.Sair}>Sair</Text>
         </Pressable>
       </View>
+      <Text style={estilos.logado}>Logado como: {email}</Text>
 
-      <Text style={estilos.secao}>Nossos produtos</Text>
+      <View style={estilos.carrinho}>
+        <Text style={estilos.carrinhoTexto}>
+          {itens} itens - {real(total)}
+        </Text>
+        <Pressable onPress={limpar}>
+          <Text style={estilos.carrinhoTexto}>Limpar</Text>
+        </Pressable>
+      </View>
 
-      <ScrollView>
-        <View style={estilos.cartao}>
-          <Text style={estilos.emoji}>🍔</Text>
-          <View style={estilos.info}>
-            <Text style={estilos.nome}>X-Burguer</Text>
-            <Text style={estilos.descricao}>Pão, Carne, Queijo e Salada</Text>
-          </View>
-          <Text style={estilos.preco}>R$ 18,00</Text>
-        </View>
-
-        <View style={estilos.cartao}>
-          <Text style={estilos.emoji}>🥐</Text>
-          <View style={estilos.info}>
-            <Text style={estilos.nome}>Croissant</Text>
-            <Text style={estilos.descricao}>Croissant de Queijo</Text>
-          </View>
-          <Text style={estilos.preco}>R$ 8,00</Text>
-        </View>
-
-        <View style={estilos.cartao}>
-          <Text style={estilos.emoji}>🍕</Text>
-          <View style={estilos.info}>
-            <Text style={estilos.nome}>Pizza</Text>
-            <Text style={estilos.descricao}>
-              Molho de Tomate, Queijo, Pepperoni
-            </Text>
-          </View>
-          <Text style={estilos.preco}>R$ 35,00</Text>
-        </View>
-
+      <FlatList
+        data={produtos}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => (
           <View style={estilos.cartao}>
-          <Text style={estilos.emoji}>🥤</Text>
-          <View style={estilos.info}>
-            <Text style={estilos.nome}>Coca-Cola</Text>
-            <Text style={estilos.descricao}>
-              Refrigerante de cola
-            </Text>
+            <Image source={{ uri: item.imagem }} style={estilos.foto}></Image>
+            <View style={estilos.info}>
+              <Text style={estilos.nome}>{item.nome}</Text>
+              <Text style={estilos.descricao}>{item.descricao}</Text>
+              <Text style={estilos.preco}>{real(item.preco)}</Text>
+            </View>
+            {item.estoque > 0 ? (
+              <Pressable style={estilos.mais} onPress={() => adicionar(item)}>
+                <Text style={estilos.maisTexto}>+</Text>
+              </Pressable>
+            ) : (
+              <Text style={estilos.esgotado}>Esgotado</Text>
+            )}
           </View>
-          <Text style={estilos.preco}>R$ 6,00</Text>
-        </View>
-      </ScrollView>
+        )}
+      ></FlatList>
     </View>
   );
 }
