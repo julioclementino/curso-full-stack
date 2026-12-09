@@ -168,4 +168,14 @@ export const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  maisTexto: {
+    color: "#fff",
+    fontSize: 22,
+    fontWeight: "bold",
+  },
+  esgotado: {
+    color: "#dc2626",
+    fontSize: 12,
+    fontWeight: "bold",
+  },
 });
