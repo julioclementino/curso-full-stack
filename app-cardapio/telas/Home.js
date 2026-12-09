@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  View,
-  Text,
-  Pressable,
-  ScrollView,
-  FlatList,
-  Image,
-} from "react-native";
+import { View, Text, Pressable, FlatList, Image } from "react-native";
 import { estilos } from "../estilos";
 import { produtos, real } from "../dados";
 

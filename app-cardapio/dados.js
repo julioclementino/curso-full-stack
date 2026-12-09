@@ -1,4 +1,4 @@
-export const dados = [
+export const produtos = [
   {
     id: 1,
     nome: "X-Burguer",
